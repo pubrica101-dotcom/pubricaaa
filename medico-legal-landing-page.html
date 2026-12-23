@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medico-Legal Support Services for Cancer &amp; Surgery Claims</title>
+  <meta name="description" content="Medico-legal support services for cancer, diabetes, surgery and obstetrics claims: record review, causation analysis and expert reports explained.">
+  <!-- Set this to the page's final address before publishing:
+  <link rel="canonical" href="https://pubrica.com/your-final-page-address/"> -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Medico-Legal Support Services for Cancer, Diabetes, Surgery and Obstetrics Cases">
+  <meta property="og:description" content="Record review, causation analysis and expert reports for law firms, insurers and healthcare providers.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* =========================================================
+   Medico-legal landing page
+   Every rule starts with .mls so it will not change the rest
+   of your website. To use your brand colors, edit the values
+   in the first block only.
+   ========================================================= */
+.mls {
+  --ink: #12343b;        /* headings and dark areas */
+  --text: #2b464c;       /* body text */
+  --paper: #ffffff;
+  --tint: #e8f0f3;       /* pale section background */
+  --line: #bfd0d6;
+  --tape: #be1e5a;       /* buttons and the chronology tape */
+  --tape-dark: #96133f;
+  --flag: #ffe48a;       /* missing-record highlight */
+  --heading: "Bitter", Georgia, serif;
+  --body: "Public Sans", "Segoe UI", Arial, sans-serif;
+
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--body);
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+.mls *, .mls *::before, .mls *::after { box-sizing: border-box; }
+.mls h1, .mls h2, .mls h3 { color: var(--ink); font-family: var(--heading); line-height: 1.18; margin: 0; text-wrap: balance; }
+.mls h1 { font-size: clamp(2rem, 1.35rem + 2.3vw, 3.1rem); font-weight: 700; letter-spacing: -0.015em; }
+.mls h2 { font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.25rem); font-weight: 600; letter-spacing: -0.01em; }
+.mls h3 { font-size: 1.3rem; font-weight: 600; }
+.mls p { margin: 0 0 1rem; }
+.mls a { color: var(--ink); text-underline-offset: 0.18em; }
+.mls a:hover { color: var(--tape); }
+.mls :focus-visible { outline: 3px solid var(--tape); outline-offset: 3px; }
+.mls .keep { white-space: nowrap; }
+.mls [hidden] { display: none !important; }
+
+.mls .wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.mls .section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.mls .section-tint { background: var(--tint); }
+.mls .section-title { max-width: 34ch; margin-bottom: 2.5rem; }
+.mls .note { font-size: 0.95rem; max-width: 58ch; }
+.mls .skip { position: absolute; left: -999px; }
+.mls .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--paper); padding: 0.75rem 1rem; }
+
+/* Buttons */
+.mls .button {
+  display: inline-block; padding: 0.85rem 1.35rem; border: 2px solid var(--tape); border-radius: 4px;
+  background: var(--tape); color: #fff; font: 600 1.0625rem/1.25 var(--body); text-decoration: none; cursor: pointer;
+}
+.mls .button:hover { background: var(--tape-dark); border-color: var(--tape-dark); color: #fff; }
+.mls .button-small { padding: 0.55rem 0.95rem; font-size: 1rem; }
+.mls .button-outline { background: transparent; color: var(--tape-dark); }
+
+/* Header */
+.mls .site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+.mls .header-row { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; }
+.mls .brand { font: 700 1.4rem/1 var(--heading); text-decoration: none; }
+.mls .site-nav { display: flex; align-items: center; gap: 1.6rem; }
+.mls .site-nav a:not(.button) { text-decoration: none; font-weight: 500; }
+.mls .menu-button { display: none; padding: 0.55rem 0.95rem; border: 2px solid var(--ink); border-radius: 4px; background: none; color: var(--ink); font: 600 1rem/1.2 var(--body); cursor: pointer; }
+
+/* Hero */
+.mls .hero { background: var(--tint); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.mls .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.mls .lead { font-size: 1.2rem; margin-block: 1.4rem 1.8rem; max-width: 52ch; }
+.mls .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-bottom: 1.25rem; }
+.mls .text-link { font-weight: 600; }
+
+/* The record bundle: one length of legal tape runs the full height */
+.mls .bundle { --rail: 2.6rem; position: relative; background: var(--paper); border: 1px solid var(--line); padding: 1.25rem 1.5rem 1.25rem 0; }
+.mls .bundle::before { content: ""; position: absolute; z-index: 0; left: calc(var(--rail) - 5px); top: -1.5rem; bottom: -1.5rem; width: 10px; background: var(--tape); }
+.mls .tabs { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; padding-left: calc(var(--rail) + 1.6rem); border-bottom: 1px solid var(--line); }
+.mls .tabs button { padding: 0.6rem 0; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--text); font: 600 1rem/1.3 var(--body); cursor: pointer; }
+.mls .tabs button[aria-selected="true"] { color: var(--tape-dark); border-color: var(--tape); }
+.mls .chronology { list-style: none; margin: 0; padding: 0; }
+.mls .chronology li { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; margin-left: calc(var(--rail) + 0.6rem); padding: 0.95rem 0 0.95rem 1rem; border-bottom: 1px solid var(--line); }
+.mls .chronology li::before { content: ""; position: absolute; left: calc(-0.6rem - 9px); top: 1.15rem; width: 18px; height: 18px; border: 4px solid var(--tape); border-radius: 50%; background: var(--paper); }
+.mls .chronology time { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mls .chronology p { grid-column: 1 / -1; margin: 0; line-height: 1.45; }
+.mls .chronology .ref { grid-row: 1; grid-column: 2; font-size: 0.95rem; }
+.mls .chronology .gap { background: var(--flag); }
+.mls .chronology .gap .ref { font-weight: 700; color: var(--ink); padding-right: 0.75rem; }
+.mls .chronology .gap::before { background: var(--flag); }
+.mls .question, .mls .example-note { padding-left: calc(var(--rail) + 1.6rem); }
+.mls .question { margin: 1rem 0 0.6rem; line-height: 1.45; }
+.mls .example-note { font-size: 0.9rem; margin: 0; }
+
+/* Two-column sections */
+.mls .split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem clamp(2rem, 6vw, 5.5rem); }
+.mls .split-head h2 { margin-bottom: 1.2rem; }
+.mls .split-head p { max-width: 44ch; }
+
+.mls .service-list { margin: 0; border-top: 2px solid var(--ink); }
+.mls .service-list div { display: grid; grid-template-columns: 13rem 1fr; gap: 0.25rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.mls .service-list dt { font-weight: 700; color: var(--ink); }
+.mls .service-list dd { margin: 0; }
+
+/* Specialties */
+.mls .specialty { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 0.9fr); gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); padding-block: 2.25rem; border-top: 2px solid var(--ink); }
+.mls .specialty:last-child { padding-bottom: 0; }
+.mls .specialty h3 { font-size: 1.45rem; }
+.mls .specialty-body p:last-child { margin-bottom: 0; }
+.mls .issues { margin: 0; padding: 0; list-style: none; }
+.mls .issues li { padding-block: 0.5rem; border-bottom: 1px solid var(--line); font-weight: 500; color: var(--ink); }
+.mls .issues li:first-child { padding-top: 0.1rem; }
+
+/* Forms */
+.mls .field label, .mls label.field { font-weight: 600; color: var(--ink); }
+.mls .field span { font-weight: 400; }
+.mls input[type="text"], .mls input[type="email"], .mls select, .mls textarea {
+  display: block; width: 100%; margin-top: 0.4rem; padding: 0.75rem 0.85rem; border: 1px solid #6c8790; border-radius: 4px;
+  background: #fff; color: var(--ink); font: 400 1.0625rem/1.4 var(--body);
+}
+.mls input[type="checkbox"] { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; accent-color: var(--tape); }
+.mls .checker { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); }
+.mls .checker label.field { display: block; max-width: 22rem; }
+.mls .checker fieldset { margin: 1.5rem 0 0; padding: 0; border: 0; }
+.mls .checker legend { padding: 0; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+.mls .checker fieldset label { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.mls .checker-result { margin-top: 1.5rem; }
+.mls .checker-result p { padding: 0.9rem 1rem; background: var(--flag); color: var(--ink); }
+.mls .checker-result p.complete { background: var(--tint); }
+
+/* Process */
+.mls .steps { counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem clamp(1.5rem, 4vw, 3.5rem); margin: 0; padding: 0; list-style: none; }
+.mls .steps li { counter-increment: step; display: grid; grid-template-columns: 2.4rem 1fr; grid-template-rows: auto 1fr; }
+.mls .steps li::before { content: counter(step); grid-row: span 2; font: 700 1.6rem/1 var(--heading); color: var(--tape); }
+.mls .steps p { margin: 0.4rem 0 0; }
+
+/* Pricing */
+.mls .table-scroll { overflow-x: auto; margin-bottom: 1rem; }
+.mls table { width: 100%; min-width: 46rem; border-collapse: collapse; text-align: left; }
+.mls thead th { padding: 0.7rem 1rem 0.7rem 0; border-bottom: 2px solid var(--ink); color: var(--ink); font-weight: 600; }
+.mls tbody th, .mls tbody td { padding: 1.05rem 1rem 1.05rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mls tbody th { font: 600 1.2rem/1.4 var(--heading); color: var(--ink); }
+.mls tbody td:last-child { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.mls .standards { margin-top: 3.5rem; max-width: 48rem; }
+.mls .standards h3 { margin-bottom: 0.75rem; }
+.mls .standards ul { margin: 0; padding-left: 1.2rem; }
+.mls .standards li { margin-bottom: 0.6rem; }
+
+/* FAQ */
+.mls .faq details { border-bottom: 1px solid var(--line); }
+.mls .faq details:first-child { border-top: 2px solid var(--ink); }
+.mls .faq summary { position: relative; padding: 1.1rem 2.5rem 1.1rem 0; color: var(--ink); font: 600 1.125rem/1.4 var(--body); cursor: pointer; list-style: none; }
+.mls .faq summary::-webkit-details-marker { display: none; }
+.mls .faq summary::before, .mls .faq summary::after { content: ""; position: absolute; right: 0.35rem; top: 50%; width: 14px; height: 2px; background: var(--tape); }
+.mls .faq summary::after { transform: rotate(90deg); }
+.mls .faq details[open] summary::after { transform: none; }
+.mls .faq details p { max-width: 62ch; }
+
+/* Contact */
+.mls .contact { background: var(--ink); color: #dbe7ea; }
+.mls .contact h2, .mls .contact strong, .mls .contact a { color: #fff; }
+.mls .enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.25rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--paper); color: var(--text); }
+.mls .enquiry .wide { grid-column: 1 / -1; }
+.mls .consent label { display: flex; gap: 0.75rem; align-items: center; }
+.mls .error { margin: 0.35rem 0 0; color: #a3123c; font-size: 0.95rem; font-weight: 600; }
+.mls .error:empty, .mls .form-status:empty { display: none; }
+.mls [aria-invalid="true"] { border-color: #a3123c !important; border-width: 2px !important; }
+.mls .form-status { margin: 1rem 0 0; font-weight: 600; color: var(--ink); }
+.mls .hp { position: absolute; left: -9999px; }
+
+/* Footer */
+.mls .site-footer { padding-block: 2rem; font-size: 0.95rem; }
+.mls .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+.mls .site-footer p { margin: 0; }
+.mls .site-footer a { margin-right: 1.25rem; }
+
+/* Tablet */
+@media (max-width: 60rem) {
+  .mls .hero-grid, .mls .split { grid-template-columns: minmax(0, 1fr); }
+  .mls .bundle { margin-block: 1.5rem; }
+  .mls .specialty { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .mls .specialty h3 { grid-column: 1 / -1; }
+  .mls .steps { grid-template-columns: 1fr 1fr; }
+  .mls .menu-button { display: block; }
+  .mls .site-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 1rem 1.25rem 1.5rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .mls .site-nav.open { display: flex; }
+  .mls .site-nav a:not(.button) { width: 100%; padding-block: 0.6rem; }
+  .mls .site-nav .button { margin-top: 0.6rem; }
+}
+/* Phone */
+@media (max-width: 38rem) {
+  .mls .bundle { --rail: 1.4rem; padding-right: 1rem; }
+  .mls .tabs { gap: 0 0.7rem; padding-left: calc(var(--rail) + 1.1rem); }
+  .mls .tabs button { font-size: 0.92rem; }
+  .mls .chronology li { padding-left: 0.5rem; }
+  .mls .question, .mls .example-note { padding-left: calc(var(--rail) + 1.1rem); }
+  .mls .specialty, .mls .steps, .mls .enquiry { grid-template-columns: minmax(0, 1fr); }
+  .mls .service-list div { grid-template-columns: 1fr; }
+  .mls .actions .button { width: 100%; text-align: center; }
+
+  /* Pricing rows stack so nothing is cut off */
+  .mls table { min-width: 0; }
+  .mls thead { position: absolute; left: -9999px; }
+  .mls tbody tr { display: block; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+  .mls tbody tr:first-child { border-top: 2px solid var(--ink); }
+  .mls tbody th, .mls tbody td { display: block; padding: 0.15rem 0; border: 0; }
+  .mls tbody td:last-child::before { content: "From "; font-weight: 400; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Medico-Legal Support Services",
+    "serviceType": "Medical record review, causation analysis and expert reports",
+    "url": "https://pubrica.com/services/medico-legal-support-services/",
+    "provider": { "@type": "Organization", "name": "Pubrica", "url": "https://pubrica.com/" }
+  }
+  </script>
+</head>
+<body>
+<div class="mls">
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <!-- HEADER: delete this block if your website theme already adds a header -->
+  <header class="site-header">
+    <div class="wrap header-row">
+      <!-- Replace the text below with your logo: <img src="logo.svg" alt="Pubrica" height="32"> -->
+      <a class="brand" href="https://pubrica.com/">Pubrica</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Page sections">
+        <a href="#services">Services</a>
+        <a href="#specialties">Specialties</a>
+        <a href="#process">Process</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQs</a>
+        <a class="button button-small" href="#contact">Discuss your case</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1><span class="keep">Medico-Legal</span> Support Services for Cancer, Diabetes, Surgery and Obstetrics Cases</h1>
+          <p class="lead">We turn medical records into evidence that lawyers, insurers and courts can use: a dated chronology, an assessment of the care given, and a clear view on whether any failure caused harm.</p>
+          <div class="actions">
+            <a class="button" href="#contact">Request a free missing-records check</a>
+            <a class="text-link" href="#services">See what is included</a>
+          </div>
+          <p class="note">Send an index of the records you hold. We reply within two business days with what is absent.</p>
+        </div>
+
+        <div class="bundle" data-tabs>
+          <div class="tabs" role="tablist" aria-label="Example chronology by specialty">
+            <button role="tab" type="button" id="tab-cancer" aria-controls="ex-cancer" aria-selected="true">Cancer</button>
+            <button role="tab" type="button" id="tab-diabetes" aria-controls="ex-diabetes" aria-selected="false" tabindex="-1">Diabetes</button>
+            <button role="tab" type="button" id="tab-surgery" aria-controls="ex-surgery" aria-selected="false" tabindex="-1">Surgery</button>
+            <button role="tab" type="button" id="tab-obgyn" aria-controls="ex-obgyn" aria-selected="false" tabindex="-1">Obstetrics</button>
+          </div>
+
+          <div class="example" role="tabpanel" id="ex-cancer" aria-labelledby="tab-cancer" tabindex="0">
+            <ol class="chronology">
+              <li><time>12 Mar, 09:40</time><p>Breast lump noted at clinic visit. Review planned in six weeks.</p><span class="ref">Page 14</span></li>
+              <li class="gap"><time>23 Apr</time><p>Planned review. No entry found.</p><span class="ref">Missing record</span></li>
+              <li><time>2 Jul, 11:15</time><p>Mammogram reported. Urgent biopsy advised.</p><span class="ref">Page 31</span></li>
+              <li><time>19 Aug, 14:00</time><p>Biopsy confirms invasive cancer.</p><span class="ref">Page 47</span></li>
+            </ol>
+            <p class="question"><strong>Question to answer:</strong> would referral in March have changed the stage or treatment?</p>
+          </div>
+
+          <div class="example" role="tabpanel" id="ex-diabetes" aria-labelledby="tab-diabetes" tabindex="0">
+            <ol class="chronology">
+              <li><time>4 Feb, 10:20</time><p>Foot check shows reduced sensation in both feet.</p><span class="ref">Page 8</span></li>
+              <li><time>21 Mar, 15:05</time><p>New ulcer on left heel. Dressing applied.</p><span class="ref">Page 19</span></li>
+              <li class="gap"><time>28 Mar</time><p>Vascular test requested. No result found.</p><span class="ref">Missing record</span></li>
+              <li><time>16 Apr, 21:30</time><p>Admitted with spreading foot infection.</p><span class="ref">Page 52</span></li>
+            </ol>
+            <p class="question"><strong>Question to answer:</strong> at what point would different care probably have saved the limb?</p>
+          </div>
+
+          <div class="example" role="tabpanel" id="ex-surgery" aria-labelledby="tab-surgery" tabindex="0">
+            <ol class="chronology">
+              <li><time>9 Sep, 08:10</time><p>Consent signed. Bile duct injury not listed as a risk.</p><span class="ref">Page 22</span></li>
+              <li><time>9 Sep, 10:35</time><p>Keyhole gallbladder removal. Difficult anatomy noted.</p><span class="ref">Page 27</span></li>
+              <li class="gap"><time>10 Sep</time><p>Overnight observation chart not found.</p><span class="ref">Missing record</span></li>
+              <li><time>12 Sep, 19:20</time><p>CT scan shows a bile leak.</p><span class="ref">Page 41</span></li>
+            </ol>
+            <p class="question"><strong>Question to answer:</strong> was this a recognized complication, or was the care below standard?</p>
+          </div>
+
+          <div class="example" role="tabpanel" id="ex-obgyn" aria-labelledby="tab-obgyn" tabindex="0">
+            <ol class="chronology">
+              <li><time>3 Jun, 01:15</time><p>Admitted in labor. Fetal heart trace normal.</p><span class="ref">Page 5</span></li>
+              <li><time>3 Jun, 03:40</time><p>Trace shows repeated decelerations.</p><span class="ref">Page 12</span></li>
+              <li class="gap"><time>03:55 to 04:30</time><p>Trace pages not in the records received.</p><span class="ref">Missing record</span></li>
+              <li><time>3 Jun, 05:05</time><p>Emergency cesarean delivery.</p><span class="ref">Page 18</span></li>
+            </ol>
+            <p class="question"><strong>Question to answer:</strong> when did the injury happen, and could earlier delivery have avoided it?</p>
+          </div>
+          <p class="example-note">Invented example to show the format. Not a real patient.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2>What our <span class="keep">medico-legal</span> support services include</h2>
+          <p>We cover the clinical work behind a claim, from first screening to a signed expert report. We do not give legal advice.</p>
+          <p><a href="https://pubrica.com/services/medico-legal-support-services/">Full medico-legal service details</a></p>
+        </div>
+        <dl class="service-list">
+          <div><dt>Case screening</dt><dd>An early view on whether the clinical facts merit further investigation.</dd></div>
+          <div><dt>Medical record review</dt><dd>Records indexed, sorted and checked for gaps.</dd></div>
+          <div><dt>Clinical chronology</dt><dd>A timed account of care with a page reference for every entry.</dd></div>
+          <div><dt>Breach analysis</dt><dd>The care given, compared with the standard in force at the time.</dd></div>
+          <div><dt>Causation analysis</dt><dd>What would probably have happened with proper care.</dd></div>
+          <div><dt>Literature research</dt><dd>Published evidence and guidelines that support or challenge each point.</dd></div>
+          <div><dt>Expert reports</dt><dd>Opinions formed and signed by an independent, qualified specialist.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SPECIALTIES -->
+    <section class="section section-tint" id="specialties">
+      <div class="wrap">
+        <h2 class="section-title">The clinical question changes with the specialty</h2>
+
+        <article class="specialty" id="cancer">
+          <h3>Cancer <span class="keep">Medico-Legal</span> Support Services</h3>
+          <div class="specialty-body">
+            <p>Cancer claims usually ask whether earlier diagnosis or treatment would have changed the outcome. We estimate the likely stage at the earlier date, then compare treatment and prognosis.</p>
+            <p>Cancers made up 37.8% of high-severity diagnostic error cases in a study of 55,377 closed US malpractice claims (<a href="https://pubmed.ncbi.nlm.nih.gov/31535832/">Newman-Toker et al., 2019</a>).</p>
+            <p><a href="https://pubrica.com/therapeutics/oncology-haematology/">Our oncology and hematology expertise</a></p>
+          </div>
+          <ul class="issues" aria-label="Common issues in cancer claims">
+            <li>Missed warning symptoms</li><li>Misread or unreported tests</li><li>Lost follow-up</li><li>Delay before treatment</li>
+          </ul>
+        </article>
+
+        <article class="specialty" id="diabetes">
+          <h3>Diabetes <span class="keep">Medico-Legal</span> Support Services</h3>
+          <div class="specialty-body">
+            <p>Diabetes claims often involve months of care across several clinics. We place each foot check, wound note, glucose result and referral on one timeline.</p>
+            <p>In a review of 92 claims involving diabetes and lower limb complications, 55 patients had a major amputation (<a href="https://resolution.nhs.uk/2022/06/13/diabetes-and-lower-limb-complications-a-thematic-review-of-clinical-negligence-claims/">NHS Resolution, 2022</a>).</p>
+            <p><a href="https://pubrica.com/therapeutics/endocrinology-diabetes/">Our endocrinology and diabetes expertise</a></p>
+          </div>
+          <ul class="issues" aria-label="Common issues in diabetes claims">
+            <li>Late foot referral</li><li>No clear lead clinician</li><li>Missed circulation problems</li><li>Insulin errors</li>
+          </ul>
+        </article>
+
+        <article class="specialty" id="surgery">
+          <h3>Surgery <span class="keep">Medico-Legal</span> Support Services</h3>
+          <div class="specialty-body">
+            <p>A poor outcome alone does not prove negligence. We review consent, technique and aftercare separately, so a known complication is not confused with substandard care.</p>
+            <p>Technical skill was a contributing factor in 57% of US surgical malpractice cases, and communication in 30% (<a href="https://www.rmf.harvard.edu/Risk-Prevention-and-Education/Article-Catalog-Page/Articles/2019/Safety-First-Surgery-Contributing-Factors">CRICO, 2019</a>).</p>
+          </div>
+          <ul class="issues" aria-label="Common issues in surgery claims">
+            <li>Risks not explained</li><li>Operative technique</li><li>Late recognition of injury</li><li>Poor postoperative monitoring</li>
+          </ul>
+        </article>
+
+        <article class="specialty" id="obstetrics-gynecology">
+          <h3>Obstetrics and Gynecology <span class="keep">Medico-Legal</span> Support Services</h3>
+          <div class="specialty-body">
+            <p>In birth injury claims, minutes matter. We align the fetal heart trace, labor notes, cord gases and newborn imaging before forming a view on timing and cause. In gynecology claims, we focus on how quickly a surgical injury was found and treated.</p>
+            <p>Obstetric claims were 11% of NHS clinical claims by volume in 2025/26 but 55% by value, excluding general practice indemnity claims (<a href="https://assets.publishing.service.gov.uk/media/6a4f5ae506e7256c331df88f/nhs-resolution-annual-report-and-accounts-2025-2026-print.pdf">NHS Resolution, 2026</a>).</p>
+            <p><a href="https://pubrica.com/therapeutics/womens-health/">Our women’s health expertise</a></p>
+          </div>
+          <ul class="issues" aria-label="Common issues in obstetrics and gynecology claims">
+            <li>Fetal monitoring errors</li><li>Delayed delivery</li><li>Bowel or ureter injury</li><li>Late diagnosis after surgery</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- RECORDS CHECKER -->
+    <section class="section" id="records">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2>Which records do you already have?</h2>
+          <p>Choose the specialty and tick what you hold. You will see what to request next, and you can add the list to your enquiry.</p>
+        </div>
+        <form class="checker" id="records-checker">
+          <label class="field" for="checker-specialty">Specialty
+            <select id="checker-specialty">
+              <option value="cancer">Cancer</option>
+              <option value="diabetes">Diabetes</option>
+              <option value="surgery">Surgery</option>
+              <option value="obgyn">Obstetrics and gynecology</option>
+            </select>
+          </label>
+          <fieldset data-records="cancer"><legend>Priority records for a cancer claim</legend>
+            <label><input type="checkbox" value="Referral letters"> Referral letters</label>
+            <label><input type="checkbox" value="Original scans"> Original scans</label>
+            <label><input type="checkbox" value="Pathology reports"> Pathology reports</label>
+            <label><input type="checkbox" value="Tumor board notes"> Tumor board notes</label>
+          </fieldset>
+          <fieldset data-records="diabetes"><legend>Priority records for a diabetes claim</legend>
+            <label><input type="checkbox" value="Foot checks"> Foot checks</label>
+            <label><input type="checkbox" value="Wound photographs"> Wound photographs</label>
+            <label><input type="checkbox" value="Glucose logs"> Glucose logs</label>
+            <label><input type="checkbox" value="Vascular tests"> Vascular tests</label>
+          </fieldset>
+          <fieldset data-records="surgery"><legend>Priority records for a surgery claim</legend>
+            <label><input type="checkbox" value="Consent form"> Consent form</label>
+            <label><input type="checkbox" value="Operative note"> Operative note</label>
+            <label><input type="checkbox" value="Anesthetic chart"> Anesthetic chart</label>
+            <label><input type="checkbox" value="Postoperative observations"> Postoperative observations</label>
+          </fieldset>
+          <fieldset data-records="obgyn"><legend>Priority records for an obstetrics or gynecology claim</legend>
+            <label><input type="checkbox" value="Fetal heart trace"> Fetal heart trace (birth claims)</label>
+            <label><input type="checkbox" value="Labor record"> Labor record (birth claims)</label>
+            <label><input type="checkbox" value="Cord gas results"> Cord gas results (birth claims)</label>
+            <label><input type="checkbox" value="Newborn MRI"> Newborn MRI (birth claims)</label>
+            <label><input type="checkbox" value="Operative note"> Operative note (surgical claims)</label>
+            <label><input type="checkbox" value="Postoperative notes"> Postoperative notes (surgical claims)</label>
+          </fieldset>
+          <div class="checker-result">
+            <p id="checker-output" role="status"></p>
+            <button class="button button-outline" type="button" id="checker-send">Add this list to my enquiry</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section section-tint" id="process">
+      <div class="wrap">
+        <h2 class="section-title">How the <span class="keep">medico-legal</span> review works</h2>
+        <ol class="steps">
+          <li><h3>Confirm the instruction</h3><p>Jurisdiction, court and the questions to be answered.</p></li>
+          <li><h3>Index the records</h3><p>What has arrived and what is missing.</p></li>
+          <li><h3>Build the chronology</h3><p>Each event timed and referenced to a page.</p></li>
+          <li><h3>Analyze breach</h3><p>The standard in force on the date of care.</p></li>
+          <li><h3>Analyze causation</h3><p>What would probably have happened with proper care.</p></li>
+          <li><h3>Prepare the report</h3><p>Drafted to the court’s rules and signed by a clinician.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section" id="pricing">
+      <div class="wrap">
+        <h2 class="section-title">Choose the level of review you need</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Review packages and prices">
+          <table>
+            <thead><tr><th scope="col">Package</th><th scope="col">What you get</th><th scope="col">Records</th><th scope="col">Turnaround</th><th scope="col">Price from</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Screen</th><td>An early view on whether to investigate further</td><td>Up to 300 pages</td><td>5 business days</td><td>$650</td></tr>
+              <tr><th scope="row">Review</th><td>Record review and clinical chronology</td><td>Up to 1,000 pages</td><td>10 business days</td><td>$1,600</td></tr>
+              <tr><th scope="row">Analysis</th><td>Breach and causation analysis</td><td>Up to 1,000 pages</td><td>15 business days</td><td>$3,400</td></tr>
+              <tr><th scope="row">Report</th><td>Expert report signed by a clinician</td><td>Confirmed in your quote</td><td>20 business days</td><td>$6,500</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Prices are in US dollars. Late records or limited expert availability can extend turnaround.</p>
+
+        <div class="standards">
+          <h3>We prepare each report for its jurisdiction</h3>
+          <p>There is no single international standard of care, so we confirm the rules before we start.</p>
+          <ul>
+            <li><strong>England and Wales:</strong> under <a href="https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part35">Civil Procedure Rules Part 35</a>, the expert’s duty to the court comes first.</li>
+            <li><strong>United States:</strong> federal courts apply Rule 702, amended December 1, 2023. State rules differ.</li>
+            <li><strong>India:</strong> courts apply the Bolam test, following <a href="https://main.sci.gov.in/judgment/judis/27088.pdf">Jacob Mathew v State of Punjab</a> (2005).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-tint" id="faq">
+      <div class="wrap split">
+        <div class="split-head"><h2>Frequently asked questions</h2></div>
+        <div class="faq">
+          <details open><summary>What are medico-legal support services?</summary><p>They are clinical services that help lawyers, insurers and healthcare providers understand the medical facts of a claim. Typical work includes record review, chronologies, breach and causation analysis, and expert reports.</p></details>
+          <details><summary>Can a delayed cancer diagnosis be medical negligence?</summary><p>Yes, if the delay fell below the required standard of care and caused harm. The claimant usually has to show that earlier diagnosis would probably have led to a better outcome, although rules on loss of chance vary by jurisdiction.</p></details>
+          <details><summary>Is a surgical complication the same as malpractice?</summary><p>No. Some complications occur even with proper care. A claim needs evidence that the decision, technique, consent or follow-up was substandard and caused the injury.</p></details>
+          <details><summary>What records are needed for a birth injury claim?</summary><p>Start with the prenatal notes, fetal heart trace, labor and delivery record, cord gas results, newborn notes and brain imaging. Original traces are better than summaries because exact times matter.</p></details>
+          <details><summary>How long does a medico-legal report take?</summary><p>Allow 20 business days for an expert report and 5 for initial screening. Missing records are a common cause of delay.</p></details>
+          <details><summary>Do you give legal advice?</summary><p>No. We provide clinical analysis and evidence. Advice on time limits, case value, strategy and settlement must come from a qualified lawyer.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap split">
+        <div class="split-head">
+          <h2>Request a free missing-records check</h2>
+          <p>Tell us the specialty and jurisdiction. We will reply about the records you hold and what is absent.</p>
+          <p><strong>Please do not include patient names or medical details here.</strong> We will agree a secure way to share records.</p>
+          <p>Email <a href="mailto:sales@pubrica.com">sales@pubrica.com</a><br>
+             US <a href="tel:+19725029262">+1 972 502 9262</a><br>
+             UK <a href="tel:+441613940786">+44 161 394 0786</a><br>
+             India <a href="tel:+919884350006">+91 98843 50006</a></p>
+        </div>
+
+        <form class="enquiry" id="enquiry-form" novalidate>
+          <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required><p class="error" id="name-error"></p></div>
+          <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="error" id="email-error"></p></div>
+          <div class="field"><label for="organization">Organization <span>(optional)</span></label><input id="organization" name="organization" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="jurisdiction">Country or jurisdiction <span>(optional)</span></label><input id="jurisdiction" name="jurisdiction" type="text"></div>
+          <div class="field wide"><label for="specialty">Specialty</label>
+            <select id="specialty" name="specialty" required>
+              <option value="">Choose a specialty</option>
+              <option value="cancer">Cancer</option>
+              <option value="diabetes">Diabetes</option>
+              <option value="surgery">Surgery</option>
+              <option value="obgyn">Obstetrics and gynecology</option>
+              <option value="other">Another specialty</option>
+            </select><p class="error" id="specialty-error"></p></div>
+          <div class="field wide"><label for="message">What do you need?</label><textarea id="message" name="message" rows="5" required></textarea><p class="error" id="message-error"></p></div>
+          <div class="field wide consent"><label for="consent"><input id="consent" name="consent" type="checkbox" required> <span>I agree to be contacted about this enquiry.</span></label><p class="error" id="consent-error"></p></div>
+          <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="wide"><button class="button" type="submit">Send enquiry</button><p class="form-status" id="form-status" role="status"></p></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER: delete this block if your website theme already adds a footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>This page is general information, not legal or medical advice.</p>
+      <p><a href="https://pubrica.com/">Pubrica home</a> <a href="https://pubrica.com/services/medico-legal-support-services/">Medico-legal services</a> <a href="https://pubrica.com/contact-us/">Contact</a></p>
+    </div>
+  </footer>
+</div>
+<script>
+/* Medico-legal landing page */
+(function () {
+  "use strict";
+
+  /* ---------------- SETTINGS: edit these two lines ---------------- */
+  // Address that receives the form (your CRM, Formspree, WordPress endpoint).
+  // While it is empty, "Send enquiry" opens the visitor's email app instead.
+  var FORM_ENDPOINT = "";
+  var EMAIL_TO = "sales@pubrica.com";
+  /* ---------------------------------------------------------------- */
+
+  var root = document.querySelector(".mls");
+  if (!root) return;
+  var $ = function (selector) { return root.querySelector(selector); };
+  var $$ = function (selector) { return Array.prototype.slice.call(root.querySelectorAll(selector)); };
+
+  /* Mobile menu */
+  var menuButton = $(".menu-button");
+  var nav = $(".site-nav");
+  if (menuButton && nav) {
+    var setMenu = function (open) {
+      nav.classList.toggle("open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.textContent = open ? "Close" : "Menu";
+    };
+    menuButton.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+    nav.addEventListener("click", function (event) { if (event.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menuButton.focus(); }
+    });
+  }
+
+  /* Example chronology tabs */
+  var tabs = $$('[role="tab"]');
+  function selectTab(tab, moveFocus) {
+    tabs.forEach(function (item) {
+      var active = item === tab;
+      item.setAttribute("aria-selected", String(active));
+      item.tabIndex = active ? 0 : -1;
+      document.getElementById(item.getAttribute("aria-controls")).hidden = !active;
+    });
+    if (moveFocus) tab.focus();
+  }
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener("click", function () { selectTab(tab); });
+    tab.addEventListener("keydown", function (event) {
+      var next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      selectTab(tabs[(next + tabs.length) % tabs.length], true);
+    });
+  });
+  if (tabs.length) selectTab(tabs[0]);
+
+  /* Records checker */
+  var checker = $("#records-checker");
+  var checkerSelect = $("#checker-specialty");
+  var output = $("#checker-output");
+  var message = $("#message");
+  var specialty = $("#specialty");
+  var lastList = "";
+
+  function checkerState() {
+    var group = $('[data-records="' + checkerSelect.value + '"]');
+    var held = [], missing = [];
+    Array.prototype.forEach.call(group.querySelectorAll("input"), function (box) {
+      (box.checked ? held : missing).push(box.value);
+    });
+    return { held: held, missing: missing };
+  }
+  function updateChecker() {
+    $$("[data-records]").forEach(function (group) { group.hidden = group.dataset.records !== checkerSelect.value; });
+    var state = checkerState();
+    output.classList.toggle("complete", state.missing.length === 0);
+    output.textContent = state.missing.length
+      ? "Still to request: " + state.missing.join(", ") + "."
+      : "You have every priority record on this list. We can check them for missing pages.";
+  }
+  if (checker) {
+    checker.addEventListener("change", updateChecker);
+    checker.addEventListener("submit", function (event) { event.preventDefault(); });
+    $("#checker-send").addEventListener("click", function () {
+      var state = checkerState();
+      var list = "Records we hold: " + (state.held.join(", ") || "none yet") +
+        ".\nStill to request: " + (state.missing.join(", ") || "none") + ".";
+      // Replace an earlier list, but keep anything the visitor typed.
+      message.value = lastList && message.value.indexOf(lastList) !== -1
+        ? message.value.replace(lastList, function () { return list; })
+        : (message.value.trim() ? message.value.trim() + "\n\n" : "") + list;
+      lastList = list;
+      specialty.value = checkerSelect.value;
+      clearError(message); clearError(specialty);
+      $("#contact").scrollIntoView();
+      $("#name").focus({ preventScroll: true });
+    });
+    updateChecker();
+  }
+
+  /* Enquiry form */
+  var form = $("#enquiry-form");
+  var status = $("#form-status");
+  var rules = {
+    name: function (f) { return f.value.trim() ? "" : "Enter your full name."; },
+    email: function (f) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()) ? "" : "Enter an email address like name@firm.com."; },
+    specialty: function (f) { return f.value ? "" : "Choose a specialty."; },
+    message: function (f) { return f.value.trim() ? "" : "Tell us briefly what you need."; },
+    consent: function (f) { return f.checked ? "" : "Tick the box so we can reply to you."; }
+  };
+  function showError(field, text) {
+    var box = document.getElementById(field.id + "-error");
+    if (!box) return;
+    box.textContent = text;
+    if (text) { field.setAttribute("aria-invalid", "true"); field.setAttribute("aria-describedby", box.id); }
+    else { field.removeAttribute("aria-invalid"); field.removeAttribute("aria-describedby"); }
+  }
+  function clearError(field) { showError(field, ""); }
+
+  if (form) {
+    Object.keys(rules).forEach(function (name) {
+      var field = form.elements[name];
+      field.addEventListener(name === "consent" || name === "specialty" ? "change" : "input", function () {
+        if (field.getAttribute("aria-invalid")) showError(field, rules[name](field));
+      });
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      status.textContent = "";
+      if (form.elements.website.value) return; // spam trap
+
+      var firstBad = null;
+      Object.keys(rules).forEach(function (name) {
+        var field = form.elements[name];
+        var problem = rules[name](field);
+        showError(field, problem);
+        if (problem && !firstBad) firstBad = field;
+      });
+      if (firstBad) { firstBad.focus(); return; }
+
+      var specialtyName = specialty.options[specialty.selectedIndex].text;
+
+      if (!FORM_ENDPOINT) {
+        var body = [
+          "Name: " + form.elements.name.value.trim(),
+          "Email: " + form.elements.email.value.trim(),
+          "Organization: " + form.elements.organization.value.trim(),
+          "Jurisdiction: " + form.elements.jurisdiction.value.trim(),
+          "Specialty: " + specialtyName, "", message.value.trim()
+        ].join("\r\n");
+        window.location.href = "mailto:" + EMAIL_TO +
+          "?subject=" + encodeURIComponent("Medico-legal enquiry: " + specialtyName) +
+          "&body=" + encodeURIComponent(body);
+        status.textContent = "Your email app should now open with the enquiry ready. Press send there. If nothing opens, email " + EMAIL_TO + ".";
+        return;
+      }
+
+      var button = form.querySelector('[type="submit"]');
+      button.disabled = true;
+      status.textContent = "Sending your enquiry.";
+      fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          form.reset();
+          lastList = "";
+          status.textContent = "Enquiry sent. We will reply by email.";
+        })
+        .catch(function () {
+          status.textContent = "The enquiry was not sent. Check your connection and try again, or email " + EMAIL_TO + ".";
+        })
+        .then(function () { button.disabled = false; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
